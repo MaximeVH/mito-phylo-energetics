@@ -1,4 +1,4 @@
-# ReadMe
+# Phylogeny accounts for most of what mitogenomes predict about animal bioenergetics and life history
 
 Code and results for the paper "Phylogeny accounts for most of what
 mitogenomes predict about animal bioenergetics and life history".
