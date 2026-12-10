@@ -1,0 +1,3 @@
+evaluated_on,pgls_median,gbm_median,gap_median,pgls_ahead,n_targets,p_wilcoxon
+all observations,0.6698087871115213,0.534438381009605,0.0583937542695902,9,10,0.00390625
+measured only (train and test),0.6299511303400365,0.4821294747528614,0.0577789018609101,9,10,0.005859375

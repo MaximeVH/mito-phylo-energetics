@@ -1,0 +1,5 @@
+arm,source,config,mean_rank,default_mean_rank,n_features,num_iterations,learning_rate,num_leaves,min_data_in_leaf,feature_fraction,bagging_fraction,bagging_freq,lambda_l2
+Mit k-mer GBM,gbm_tuning_mitokmer,28,3.0952380952380953,23.38095238095238,0,1000,0.01,32,10,0.5,0.5,1,0.0
+Mit Evo2 GBM,gbm_tuning_mitoevo2,7,4.571428571428571,26.952380952380953,64,1000,0.01,64,20,0.3,0.5,1,0.0
+COI k-mer GBM,gbm_tuning_coikmer,7,3.9047619047619047,24.428571428571427,0,1000,0.01,64,20,0.3,0.5,1,0.0
+PVR-GBM,gbm_tuning_pvr,32,7.428571428571429,26.61904761904762,150,500,0.01,16,20,0.8,0.8,1,0.0

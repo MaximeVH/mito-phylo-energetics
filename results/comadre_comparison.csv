@@ -1,0 +1,201 @@
+target,arm,scheme,seed,n,r2
+life_expectancy,TaxonMean,RandomCV,301,159,0.2835846191046085
+life_expectancy,PhyloNN1,RandomCV,301,159,0.00010907410977190057
+life_expectancy,PGLS-lambda,RandomCV,301,159,0.3086423706620658
+life_expectancy,Mito k-mer GBM,RandomCV,301,159,0.20315709056981512
+life_expectancy,PGLS+PC,RandomCV,301,159,0.3739232347271906
+life_expectancy,TaxonMean,RandomCV,302,159,0.30996033819192526
+life_expectancy,PhyloNN1,RandomCV,302,159,0.09018364845387605
+life_expectancy,PGLS-lambda,RandomCV,302,159,0.3812243700243748
+life_expectancy,Mito k-mer GBM,RandomCV,302,159,0.3066759102684119
+life_expectancy,PGLS+PC,RandomCV,302,159,0.4329912175975643
+life_expectancy,TaxonMean,RandomCV,303,159,0.3353994273872982
+life_expectancy,PhyloNN1,RandomCV,303,159,0.08222532828932638
+life_expectancy,PGLS-lambda,RandomCV,303,159,0.34383942775906084
+life_expectancy,Mito k-mer GBM,RandomCV,303,159,0.15450249459783505
+life_expectancy,PGLS+PC,RandomCV,303,159,0.4628186667390116
+life_expectancy,TaxonMean,RandomCV,304,159,0.37638128481472033
+life_expectancy,PhyloNN1,RandomCV,304,159,-0.024156908648501618
+life_expectancy,PGLS-lambda,RandomCV,304,159,0.3392067602216571
+life_expectancy,Mito k-mer GBM,RandomCV,304,159,0.18430035434726666
+life_expectancy,PGLS+PC,RandomCV,304,159,0.45033332087558764
+life_expectancy,TaxonMean,RandomCV,305,159,0.25605590057414196
+life_expectancy,PhyloNN1,RandomCV,305,159,0.037865634064784826
+life_expectancy,PGLS-lambda,RandomCV,305,159,0.3518799469281668
+life_expectancy,Mito k-mer GBM,RandomCV,305,159,0.2652112846719301
+life_expectancy,PGLS+PC,RandomCV,305,159,0.4490502912169694
+life_expectancy,TaxonMean,FamilyCV,301,159,0.16816581157698984
+life_expectancy,PhyloNN1,FamilyCV,301,159,-0.27703185543183984
+life_expectancy,PGLS-lambda,FamilyCV,301,159,0.266133911601394
+life_expectancy,Mito k-mer GBM,FamilyCV,301,159,0.17444977722650423
+life_expectancy,PGLS+PC,FamilyCV,301,159,0.25754145212480906
+life_expectancy,TaxonMean,FamilyCV,302,159,0.18833403134584392
+life_expectancy,PhyloNN1,FamilyCV,302,159,-0.02370967619957276
+life_expectancy,PGLS-lambda,FamilyCV,302,159,0.31805535936800977
+life_expectancy,Mito k-mer GBM,FamilyCV,302,159,0.21168413460454139
+life_expectancy,PGLS+PC,FamilyCV,302,159,0.39426378268085094
+life_expectancy,TaxonMean,FamilyCV,303,159,0.25303640062024146
+life_expectancy,PhyloNN1,FamilyCV,303,159,-0.22386398505475769
+life_expectancy,PGLS-lambda,FamilyCV,303,159,0.22409058832513484
+life_expectancy,Mito k-mer GBM,FamilyCV,303,159,0.08649575035657175
+life_expectancy,PGLS+PC,FamilyCV,303,159,0.13465318563360662
+life_expectancy,TaxonMean,FamilyCV,304,159,0.1837980782247315
+life_expectancy,PhyloNN1,FamilyCV,304,159,-0.16768153691095744
+life_expectancy,PGLS-lambda,FamilyCV,304,159,0.2867920142660797
+life_expectancy,Mito k-mer GBM,FamilyCV,304,159,0.166550129508247
+life_expectancy,PGLS+PC,FamilyCV,304,159,0.1730958337684222
+life_expectancy,TaxonMean,FamilyCV,305,159,0.16337014136188732
+life_expectancy,PhyloNN1,FamilyCV,305,159,-0.2910572006383332
+life_expectancy,PGLS-lambda,FamilyCV,305,159,0.2244759409360294
+life_expectancy,Mito k-mer GBM,FamilyCV,305,159,0.130131663166849
+life_expectancy,PGLS+PC,FamilyCV,305,159,0.2657715939699954
+longevity,TaxonMean,RandomCV,301,159,0.35916033668465475
+longevity,PhyloNN1,RandomCV,301,159,0.1547737676795432
+longevity,PGLS-lambda,RandomCV,301,159,0.39650246234251785
+longevity,Mito k-mer GBM,RandomCV,301,159,0.3544905307379821
+longevity,PGLS+PC,RandomCV,301,159,0.4271725727591459
+longevity,TaxonMean,RandomCV,302,159,0.37025208733596504
+longevity,PhyloNN1,RandomCV,302,159,0.21934575256113253
+longevity,PGLS-lambda,RandomCV,302,159,0.45209392056444153
+longevity,Mito k-mer GBM,RandomCV,302,159,0.44029406019370365
+longevity,PGLS+PC,RandomCV,302,159,0.42006925112131277
+longevity,TaxonMean,RandomCV,303,159,0.42578089408490616
+longevity,PhyloNN1,RandomCV,303,159,0.21858101808961372
+longevity,PGLS-lambda,RandomCV,303,159,0.43588003729658875
+longevity,Mito k-mer GBM,RandomCV,303,159,0.3378067683483138
+longevity,PGLS+PC,RandomCV,303,159,0.4921098484172266
+longevity,TaxonMean,RandomCV,304,159,0.43944198981326343
+longevity,PhyloNN1,RandomCV,304,159,0.1633122341562777
+longevity,PGLS-lambda,RandomCV,304,159,0.4233346911213903
+longevity,Mito k-mer GBM,RandomCV,304,159,0.3464264709945052
+longevity,PGLS+PC,RandomCV,304,159,0.49489230799282147
+longevity,TaxonMean,RandomCV,305,159,0.31108004644989684
+longevity,PhyloNN1,RandomCV,305,159,0.19034344594025254
+longevity,PGLS-lambda,RandomCV,305,159,0.4338497351709717
+longevity,Mito k-mer GBM,RandomCV,305,159,0.4162893253458252
+longevity,PGLS+PC,RandomCV,305,159,0.4770434579073898
+longevity,TaxonMean,FamilyCV,301,159,0.2593475598594932
+longevity,PhyloNN1,FamilyCV,301,159,-0.15210237027994555
+longevity,PGLS-lambda,FamilyCV,301,159,0.33244215515866826
+longevity,Mito k-mer GBM,FamilyCV,301,159,0.27914975327988734
+longevity,PGLS+PC,FamilyCV,301,159,0.2921446576030544
+longevity,TaxonMean,FamilyCV,302,159,0.22693020465559555
+longevity,PhyloNN1,FamilyCV,302,159,0.0327062836100348
+longevity,PGLS-lambda,FamilyCV,302,159,0.3703411272070045
+longevity,Mito k-mer GBM,FamilyCV,302,159,0.361739917842121
+longevity,PGLS+PC,FamilyCV,302,159,0.41851968376921866
+longevity,TaxonMean,FamilyCV,303,159,0.29330139074494643
+longevity,PhyloNN1,FamilyCV,303,159,-0.1438105505570475
+longevity,PGLS-lambda,FamilyCV,303,159,0.28182950679276797
+longevity,Mito k-mer GBM,FamilyCV,303,159,0.2731138247782756
+longevity,PGLS+PC,FamilyCV,303,159,0.17611658157722
+longevity,TaxonMean,FamilyCV,304,159,0.20322310173094582
+longevity,PhyloNN1,FamilyCV,304,159,-0.10957400080288826
+longevity,PGLS-lambda,FamilyCV,304,159,0.3306254220668423
+longevity,Mito k-mer GBM,FamilyCV,304,159,0.33179719694487586
+longevity,PGLS+PC,FamilyCV,304,159,0.16742730860603328
+longevity,TaxonMean,FamilyCV,305,159,0.20216799852953138
+longevity,PhyloNN1,FamilyCV,305,159,-0.2319435390469684
+longevity,PGLS-lambda,FamilyCV,305,159,0.29167102034696146
+longevity,Mito k-mer GBM,FamilyCV,305,159,0.3070667820968498
+longevity,PGLS+PC,FamilyCV,305,159,0.2652566983218714
+generation_time,TaxonMean,RandomCV,301,157,0.3552997261795454
+generation_time,PhyloNN1,RandomCV,301,157,0.10805006289370078
+generation_time,PGLS-lambda,RandomCV,301,157,0.39319752920373074
+generation_time,Mito k-mer GBM,RandomCV,301,157,0.27283407261988746
+generation_time,PGLS+PC,RandomCV,301,157,0.4896378975779395
+generation_time,TaxonMean,RandomCV,302,157,0.3602703053317051
+generation_time,PhyloNN1,RandomCV,302,157,0.22743403043583676
+generation_time,PGLS-lambda,RandomCV,302,157,0.4437351251929046
+generation_time,Mito k-mer GBM,RandomCV,302,157,0.32050545879113956
+generation_time,PGLS+PC,RandomCV,302,157,0.569462605299786
+generation_time,TaxonMean,RandomCV,303,157,0.3336874384862074
+generation_time,PhyloNN1,RandomCV,303,157,0.19556220375719957
+generation_time,PGLS-lambda,RandomCV,303,157,0.4226106409460484
+generation_time,Mito k-mer GBM,RandomCV,303,157,0.3114778185946656
+generation_time,PGLS+PC,RandomCV,303,157,0.5515901870533528
+generation_time,TaxonMean,RandomCV,304,157,0.3793517841379638
+generation_time,PhyloNN1,RandomCV,304,157,0.2665281087092397
+generation_time,PGLS-lambda,RandomCV,304,157,0.45986984549175536
+generation_time,Mito k-mer GBM,RandomCV,304,157,0.31283105754471674
+generation_time,PGLS+PC,RandomCV,304,157,0.4508137504664895
+generation_time,TaxonMean,RandomCV,305,157,0.32061955180727564
+generation_time,PhyloNN1,RandomCV,305,157,0.14124382765062127
+generation_time,PGLS-lambda,RandomCV,305,157,0.40766466237362964
+generation_time,Mito k-mer GBM,RandomCV,305,157,0.31862775927038867
+generation_time,PGLS+PC,RandomCV,305,157,0.5023929454458107
+generation_time,TaxonMean,FamilyCV,301,157,0.18476691213177576
+generation_time,PhyloNN1,FamilyCV,301,157,-0.010116843568950262
+generation_time,PGLS-lambda,FamilyCV,301,157,0.24403804285534514
+generation_time,Mito k-mer GBM,FamilyCV,301,157,0.21328856317257805
+generation_time,PGLS+PC,FamilyCV,301,157,0.33667365550987705
+generation_time,TaxonMean,FamilyCV,302,157,0.14662850058209953
+generation_time,PhyloNN1,FamilyCV,302,157,0.04110733755583207
+generation_time,PGLS-lambda,FamilyCV,302,157,0.2805627637372867
+generation_time,Mito k-mer GBM,FamilyCV,302,157,0.19533190848629034
+generation_time,PGLS+PC,FamilyCV,302,157,0.3297893590722103
+generation_time,TaxonMean,FamilyCV,303,157,0.08660495183651895
+generation_time,PhyloNN1,FamilyCV,303,157,-0.21929362139846043
+generation_time,PGLS-lambda,FamilyCV,303,157,0.1650414383293276
+generation_time,Mito k-mer GBM,FamilyCV,303,157,0.20134363312962
+generation_time,PGLS+PC,FamilyCV,303,157,0.2446028862717331
+generation_time,TaxonMean,FamilyCV,304,157,0.0950086361032314
+generation_time,PhyloNN1,FamilyCV,304,157,-0.041695623968172724
+generation_time,PGLS-lambda,FamilyCV,304,157,0.20308481945117918
+generation_time,Mito k-mer GBM,FamilyCV,304,157,0.1522786825243172
+generation_time,PGLS+PC,FamilyCV,304,157,0.29380968142804387
+generation_time,TaxonMean,FamilyCV,305,157,0.05065053644154438
+generation_time,PhyloNN1,FamilyCV,305,157,-0.30176673904565066
+generation_time,PGLS-lambda,FamilyCV,305,157,0.16246030208597106
+generation_time,Mito k-mer GBM,FamilyCV,305,157,0.23567846237374912
+generation_time,PGLS+PC,FamilyCV,305,157,0.18551841264061142
+maturity_age,TaxonMean,RandomCV,301,139,0.2007923911701306
+maturity_age,PhyloNN1,RandomCV,301,139,0.06746408011954141
+maturity_age,PGLS-lambda,RandomCV,301,139,0.22566880473691497
+maturity_age,Mito k-mer GBM,RandomCV,301,139,0.13887587363517762
+maturity_age,PGLS+PC,RandomCV,301,139,0.2873456481723383
+maturity_age,TaxonMean,RandomCV,302,139,0.208074095973386
+maturity_age,PhyloNN1,RandomCV,302,139,-0.19666772461085058
+maturity_age,PGLS-lambda,RandomCV,302,139,0.24235915082426762
+maturity_age,Mito k-mer GBM,RandomCV,302,139,0.12685939734455365
+maturity_age,PGLS+PC,RandomCV,302,139,0.2791570800033324
+maturity_age,TaxonMean,RandomCV,303,139,0.199487466046128
+maturity_age,PhyloNN1,RandomCV,303,139,-0.10533549740315928
+maturity_age,PGLS-lambda,RandomCV,303,139,0.2708548523755031
+maturity_age,Mito k-mer GBM,RandomCV,303,139,0.1459030812809602
+maturity_age,PGLS+PC,RandomCV,303,139,0.3161524628388823
+maturity_age,TaxonMean,RandomCV,304,139,0.23363146099249688
+maturity_age,PhyloNN1,RandomCV,304,139,-0.1270021895569342
+maturity_age,PGLS-lambda,RandomCV,304,139,0.27769506953229095
+maturity_age,Mito k-mer GBM,RandomCV,304,139,0.19785115048967827
+maturity_age,PGLS+PC,RandomCV,304,139,0.32014655828491434
+maturity_age,TaxonMean,RandomCV,305,139,0.20670988599504247
+maturity_age,PhyloNN1,RandomCV,305,139,-0.20993355866858798
+maturity_age,PGLS-lambda,RandomCV,305,139,0.25209959636288237
+maturity_age,Mito k-mer GBM,RandomCV,305,139,0.12249158374810654
+maturity_age,PGLS+PC,RandomCV,305,139,0.07815842880839718
+maturity_age,TaxonMean,FamilyCV,301,139,0.03170896574224913
+maturity_age,PhyloNN1,FamilyCV,301,139,-0.5570878427926389
+maturity_age,PGLS-lambda,FamilyCV,301,139,0.00825945843566811
+maturity_age,Mito k-mer GBM,FamilyCV,301,139,0.08347615185531299
+maturity_age,PGLS+PC,FamilyCV,301,139,0.09940860028104315
+maturity_age,TaxonMean,FamilyCV,302,139,0.07460208600867846
+maturity_age,PhyloNN1,FamilyCV,302,139,-0.5689325094894455
+maturity_age,PGLS-lambda,FamilyCV,302,139,-0.061838354041130694
+maturity_age,Mito k-mer GBM,FamilyCV,302,139,-0.05113856583223919
+maturity_age,PGLS+PC,FamilyCV,302,139,-0.09882018353608824
+maturity_age,TaxonMean,FamilyCV,303,139,0.05718491085723476
+maturity_age,PhyloNN1,FamilyCV,303,139,-0.5558217072262599
+maturity_age,PGLS-lambda,FamilyCV,303,139,0.01728050463433972
+maturity_age,Mito k-mer GBM,FamilyCV,303,139,0.051526768117622024
+maturity_age,PGLS+PC,FamilyCV,303,139,0.07289354966344952
+maturity_age,TaxonMean,FamilyCV,304,139,0.07394474197334078
+maturity_age,PhyloNN1,FamilyCV,304,139,-0.4488762557147492
+maturity_age,PGLS-lambda,FamilyCV,304,139,0.08255727896702292
+maturity_age,Mito k-mer GBM,FamilyCV,304,139,0.05848214147454123
+maturity_age,PGLS+PC,FamilyCV,304,139,0.13410656388724318
+maturity_age,TaxonMean,FamilyCV,305,139,0.1333747684836133
+maturity_age,PhyloNN1,FamilyCV,305,139,-0.5245646874012384
+maturity_age,PGLS-lambda,FamilyCV,305,139,0.05265473752257499
+maturity_age,Mito k-mer GBM,FamilyCV,305,139,0.07594085876596224
+maturity_age,PGLS+PC,FamilyCV,305,139,0.00461201475840467
