@@ -62,7 +62,7 @@ Pkg.instantiate()'`) and unpack the Zenodo archive
 
 ## Data sources
 
-Add my Pet (accessed 1 October 2025), COMADRE v4.26.4.0, AnAge, Genoud et al.
+Add my Pet, COMADRE v4.26.4.0, AnAge, Genoud et al.
 (2018), Open Tree of Life, TimeTree, NCBI, MitoFish, BOLD and COInr. These
 datasets keep their own licences and terms of use.
 
