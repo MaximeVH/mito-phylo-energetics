@@ -3,7 +3,7 @@
 # Config 0 is the LightGBM default; configs 1..N_CONFIGS are drawn from the
 # grid of Table S2 with a fixed seed. Scored on the tuning partition
 # (family-blocked, seed 301); regression_tuned_gbms.jl picks the configuration.
-# Output: results/gbm_tuning_mitokmer.csv. Resumes.
+# Output: results/gbm_tuning_mitokmer.csv.
 
 include(joinpath(@__DIR__, "..", "..", "src", "phylogenetic_cv.jl"))
 

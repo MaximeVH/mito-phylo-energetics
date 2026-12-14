@@ -3,7 +3,7 @@
 # Same species, folds and LightGBM draws as gbm_tuning_mitokmer.jl; PVR also
 # draws the number of eigenvectors from K_GRID. Config 0 is the default.
 # Scored on the tuning partition (family-blocked, seed 301).
-# Output: results/gbm_tuning_coikmer.csv, results/gbm_tuning_pvr.csv. Resumes.
+# Output: results/gbm_tuning_coikmer.csv, results/gbm_tuning_pvr.csv.
 
 include(joinpath(@__DIR__, "..", "..", "src", "phylogenetic_cv.jl"))
 

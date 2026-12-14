@@ -2,8 +2,7 @@
 #
 # Reads umaps/2D_umap.csv (UMAP coordinates per accession) and the
 # accession -> species ID map of Mitogenomes_for_reduced_embeddings.csv, both
-# from the large-data archive. Define `lhidf` (columns species, PC1: the
-# life-history index of Fig 2b) first.
+# from the large-data archive.
 # Output: figures/evo2_umap_lhi_pc1.svg
 
 include(joinpath(@__DIR__, "..", "..", "config.jl"))

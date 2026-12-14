@@ -1,7 +1,7 @@
 # COI k-mer classification of typified DEB models (Table S13)
 #
 # On all species with COI, and on the species set of model_type_classification.jl.
-# Random seed 123; family-blocked seeds 123 and 224.
+# Random seeds 301-305; family-blocked seeds 302-305 (as in the regression analyses).
 # Output: results/coi_model_type_classification.csv
 
 include(joinpath(@__DIR__, "..", "..", "src", "tree_and_sequence_data.jl"))
@@ -12,7 +12,8 @@ const COINR_COI = joinpath(DATA_DIR, "COInr_AMP_COI_Final2025.csv")
 const TNRS_CACHE = joinpath(TREE_DIR, "amp_otl_name_matches.csv")
 const OTL_TREE   = joinpath(TREE_DIR, "amp_otl_induced_subtree.tre")
 const OVERSAMPLE_RATIO = 0.4
-const FAM_SEEDS  = [123, 224]
+const RAND_SEEDS = 301:305
+const FAM_SEEDS  = 302:305
 
 # COI sequences — BOLD and COInr pooled, longest per species
 function add_longest!(best, path, namecol, seqcol)
@@ -120,7 +121,7 @@ for (universe, df) in (("COIset", tref), ("Common", tref[tref.common, :]))
             universe, nrow(df), length(unique(String.(df.Family))))
     COI = kmer_features([coi_seq[r.binomial] for r in eachrow(df)], 4)
     for (name, rows, labs) in problems_for(df)
-        for (scheme, seeds) in (("RandomCV", [FAM_SEEDS[1]]), ("FamilyCV", FAM_SEEDS))
+        for (scheme, seeds) in (("RandomCV", RAND_SEEDS), ("FamilyCV", FAM_SEEDS))
             for sd in seeds
                 t = @elapsed res = evaluate(universe, df, COI, name, rows, labs, scheme, sd)
                 res === nothing && continue

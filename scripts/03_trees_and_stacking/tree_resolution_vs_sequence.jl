@@ -1,7 +1,7 @@
 # Stacking the mitogenome tree and k-mer GBM on OTL PGLS-lambda (Table 4)
 #
-# Ridge meta-learner on inner five-fold predictions. Random seed 123;
-# family-blocked seeds 123 and 224.
+# Ridge meta-learner on inner five-fold predictions. Random seeds 301-305;
+# family-blocked seeds 302-305 (301 is the GBM tuning partition).
 # Output: results/tree_resolution_vs_sequence{,_summary}.csv.
 # Resumes per (target, scheme, seed).
 
@@ -13,7 +13,8 @@ const SUM_CSV    = joinpath(RESULTS_DIR, "tree_resolution_vs_sequence_summary.cs
 const TNRS_CACHE = joinpath(TREE_DIR, "amp_otl_name_matches.csv")
 const OTL_TREE   = joinpath(TREE_DIR, "amp_otl_induced_subtree.tre")
 const LAMBDAS    = [0.0, 0.25, 0.5, 0.7, 0.85, 0.95, 1.0]
-const FAM_SEEDS  = [123, 224]
+const RAND_SEEDS = 301:305
+const FAM_SEEDS  = 302:305
 const N_INNER    = 5
 const KM  = "GBM-kmer"
 const SK  = "Stack+kmer"
@@ -251,7 +252,7 @@ isempty(DONE) || println("resuming: $(length(DONE)) combinations already done")
 for (label, kind) in TARGETS
     rows, y = target_rows(label, kind)
     isempty(rows) && continue
-    for (scheme, seeds) in (("RandomCV", [FAM_SEEDS[1]]), ("FamilyCV", FAM_SEEDS)), sd in seeds
+    for (scheme, seeds) in (("RandomCV", RAND_SEEDS), ("FamilyCV", FAM_SEEDS)), sd in seeds
         (label, scheme, sd) in DONE && continue
         t = @elapsed res = evaluate(label, rows, y, scheme, sd)
         isempty(res) && continue
@@ -274,7 +275,7 @@ for scheme in ("RandomCV", "FamilyCV")
     m = combine(groupby(tab[tab.scheme .== scheme, :], [:target, :arm]), :r2 => mean => :r2)
     T = sort(unique(m.target))
     g(t, a) = only(m.r2[(m.target .== t) .& (m.arm .== a)])
-    println("\n", scheme, scheme == "FamilyCV" ? " (mean of seeds 123, 224)" : " (seed 123)",
+    println("\n", scheme, scheme == "FamilyCV" ? " (mean of seeds 302-305)" : " (mean of seeds 301-305)",
             ", ", length(T), " targets")
     @printf("  median R2: OTL-PGLS %.3f | tuned k-mer GBM %.3f\n", median(g.(T, "OTL-PGLS")), median(g.(T, KM)))
     for (lab, a, b) in [("+ RAxML tree", "Stack+RAxML", "OTL-PGLS"), ("+ k-mer", SK, "OTL-PGLS"),

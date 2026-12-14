@@ -1,7 +1,6 @@
 """Convert Table S2 of Genoud, Isler & Martin (2018) from xlsx to CSV.
 
-Download brv12350-sup-0003-tables2.xlsx by hand (Wiley refuses scripted
-downloads) into data/inputs/bmr/. Standard library only; every worksheet is
+Download brv12350-sup-0003-tables2.xlsx into data/inputs/bmr/. Standard library only; every worksheet is
 written as data/inputs/bmr/genoud2018_tableS2_<sheet>.csv.
 """
 import csv

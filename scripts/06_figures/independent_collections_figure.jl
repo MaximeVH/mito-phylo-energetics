@@ -53,6 +53,9 @@ end
 
 data = Dict(f => CSV.read(joinpath(RES, f), DataFrame)[:, [:target, :arm, :scheme, :seed, :n, :r2]]
             for f in unique(r[2] for (_, g) in GROUPS for r in g))
+for d in values(data)   # family-blocked seed 301 is excluded, as in the AmP analyses
+    filter!(r -> !(r.scheme == "FamilyCV" && r.seed == 301), d)
+end
 function cell(row, arm, sch)
     _, f, t, _ = row
     v = filter(r -> r.target == t && r.arm == arm && r.scheme == sch, data[f]).r2

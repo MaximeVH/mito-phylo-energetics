@@ -4,7 +4,6 @@
 # PGLS-lambda, TaxonMean, random and family-blocked folds, signed-rank test,
 # incremental output. Family-blocked folds use a shuffled greedy pack, so
 # different seeds give different partitions.
-# Run with OPENBLAS_NUM_THREADS=2 (see regression_tuned_gbms.jl).
 
 using DataFrames, CSV, Statistics, LinearAlgebra, Random, Printf
 using LightGBM, MLJBase, CategoricalArrays

@@ -1,9 +1,7 @@
 # Classification of typified DEB models (Tables S11, S12)
 #
-# Problems: ModelCategory3, ModelType11, Chordata5. Random seed 123;
-# family-blocked seeds 123 and 224.
-# Run with OPENBLAS_NUM_THREADS unset: the PVR eigenvectors and Evo 2 PCA
-# depend on the BLAS thread count, and the default reproduces the tables.
+# Problems: ModelCategory3, ModelType11, Chordata5. Random seeds 301-305;
+# family-blocked seeds 302-305 (as in the regression analyses).
 # Output: results/model_type_classification.csv. Resumes per (problem, scheme, seed).
 
 include(joinpath(@__DIR__, "..", "..", "src", "tree_and_sequence_data.jl"))
@@ -13,7 +11,8 @@ const TNRS_CACHE = joinpath(TREE_DIR, "amp_otl_name_matches.csv")
 const OTL_TREE   = joinpath(TREE_DIR, "amp_otl_induced_subtree.tre")
 const LAMBDAS    = [0.0, 0.25, 0.5, 0.7, 0.85, 0.95, 1.0]
 const OVERSAMPLE_RATIO = 0.4
-const FAM_SEEDS  = [123, 224]
+const RAND_SEEDS = 301:305
+const FAM_SEEDS  = 302:305
 const ARMS = ["TaxonMode", "PhyloNN1", "PhyloNN5", "PVR-GBM", "PGLS-lambda",
               "Mit 4-mer GBM", "Mit emb GBM"]
 
@@ -255,7 +254,7 @@ end
 isempty(done) || println("resuming: $(length(done)) combinations already done")
 
 for (name, rows, labs) in PROBLEMS
-    for (scheme, seeds) in (("RandomCV", [FAM_SEEDS[1]]), ("FamilyCV", FAM_SEEDS))
+    for (scheme, seeds) in (("RandomCV", RAND_SEEDS), ("FamilyCV", FAM_SEEDS))
         for sd in seeds
             (name, scheme, sd) in done && continue
             t = @elapsed res = evaluate(name, rows, labs, scheme, sd)
@@ -278,7 +277,7 @@ for scheme in ("RandomCV", "FamilyCV")
     sub = filter(r -> r.scheme == scheme, df)
     nrow(sub) == 0 && continue
     println("\n", "="^96)
-    println(scheme, scheme == "FamilyCV" ? "  (mean over $(length(FAM_SEEDS)) shuffled family partitions)" : "")
+    println(scheme, scheme == "FamilyCV" ? "  (mean over $(length(FAM_SEEDS)) shuffled family partitions)" : "  (mean over $(length(RAND_SEEDS)) random partitions)")
     println("="^96)
     @printf("%-16s", "problem")
     for a in ARMS; @printf(" %15s", a); end

@@ -3,7 +3,6 @@
 # Seeds 301-305, random and family-blocked. Needs the OTL caches
 # (fetch_open_tree.py).
 # Output: results/phylogenetic_gls.csv. Resumes per (target, scheme, seed).
-# Run with OPENBLAS_NUM_THREADS=2.
 
 include(joinpath(@__DIR__, "..", "..", "src", "tree_and_sequence_data.jl"))
 

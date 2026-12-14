@@ -1,8 +1,9 @@
 # Sensitivity to AmP's guessed observations (Table S8)
 #
 # PGLS-lambda and the tuned mitogenome k-mer GBM, with all values and with
-# guesses removed, on one family-blocked partition (seed 123).
-# Output: results/guessed_parameter_sensitivity{,_summary}.csv. Resumes per target.
+# guesses removed, on four family-blocked partitions (seeds 302-305;
+# 301 is the GBM tuning partition). Per-target values are means over them.
+# Output: results/guessed_parameter_sensitivity{,_summary}.csv. Resumes per (target, seed).
 
 include(joinpath(@__DIR__, "..", "..", "src", "phylogenetic_cv.jl"))
 using HypothesisTests
@@ -11,7 +12,7 @@ const OUT_CSV   = joinpath(OUT_DIR, "guessed_parameter_sensitivity.csv")
 const SUM_CSV   = joinpath(OUT_DIR, "guessed_parameter_sensitivity_summary.csv")
 const COI_FILE  = joinpath(DATA_DIR, "Bold_AMP_COI_Final2025.csv")
 const MITO_FILE = joinpath(DATA_DIR, "Mitogenomes_for_reduced_embeddings.csv")
-const SEED = 123
+const GUESS_SEEDS = 302:305
 
 gc_ = CSV.read(joinpath(OUT_DIR, "gbm_tuned_configs.csv"), DataFrame)
 const CK = only(eachrow(gc_[gc_.arm .== "Mit k-mer GBM", :]))
@@ -70,9 +71,9 @@ KMER = kmer_features([mito_seq[String(r.ID)] for r in eachrow(data)], 4)
 target_rows = target_loader(data)
 @printf("universe: %d species | tuned k-mer config %d\n", nrow(data), CK.config)
 
-done = isfile(OUT_CSV) ? Set(String.(CSV.read(OUT_CSV, DataFrame).target)) : Set{String}()
-for (label, kind) in [t for t in all_targets() if t[2] === :lhi]
-    label in done && continue
+done = isfile(OUT_CSV) ? let t = CSV.read(OUT_CSV, DataFrame); Set(zip(String.(t.target), t.seed)) end : Set{Tuple{String,Int}}()
+for SEED in GUESS_SEEDS, (label, kind) in [t for t in all_targets() if t[2] === :lhi]
+    (label, SEED) in done && continue
     rows, y = target_rows(label, kind)
     length(y) < 200 && continue
     isg = [get(GUESS, (IDS[i], label), false) for i in rows]
@@ -97,17 +98,19 @@ for (label, kind) in [t for t in all_targets() if t[2] === :lhi]
         append!(pb2, lgbm_predict_tuned(KMER[rows[trm], :], y[trm], KMER[rows[tem], :]))
         append!(act2, y[tem])
     end
-    row = (target=label, n=length(y), pct_guess=100ng/length(y),
+    row = (target=label, seed=SEED, n=length(y), pct_guess=100ng/length(y),
            pgls_all=r2(pp, act), gbm_all=r2(pb, act), pgls_clean=r2(pp2, act2), gbm_clean=r2(pb2, act2))
     append_row!(OUT_CSV, row)
-    @printf("  %-5s n=%4d  all: PGLS %.3f GBM %.3f | measured only: PGLS %.3f GBM %.3f [%.0fs]\n",
-            label, row.n, row.pgls_all, row.gbm_all, row.pgls_clean, row.gbm_clean, time() - t0)
+    @printf("  %-5s %d n=%4d  all: PGLS %.3f GBM %.3f | measured only: PGLS %.3f GBM %.3f [%.0fs]\n",
+            label, SEED, row.n, row.pgls_all, row.gbm_all, row.pgls_clean, row.gbm_clean, time() - t0)
     flush(stdout)
 end
 
 # summary
 df = CSV.read(OUT_CSV, DataFrame)
-println(OUT_CSV, ": ", nrow(df), " targets")
+println(OUT_CSV, ": ", nrow(df), " rows")
+df = combine(groupby(df, :target),   # mean over partitions
+             [c => mean => c for c in (:n, :pct_guess, :pgls_all, :gbm_all, :pgls_clean, :gbm_clean)]...)
 
 wp(d) = (d = filter(!iszero, filter(isfinite, d)); pvalue(ExactSignedRankTest(d)))
 rows = NamedTuple[]

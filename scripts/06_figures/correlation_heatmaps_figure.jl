@@ -1,6 +1,6 @@
 # Fig 3: Spearman correlations of life-history traits and DEB parameters
 #
-# Output (never overwritten): figures/Fig3_correlation_heatmaps.{png,pdf}
+# Output: figures/Fig3_correlation_heatmaps.{png,pdf}
 
 include(joinpath(@__DIR__, "..", "..", "config.jl"))
 using CSV, DataFrames, Statistics, StatsBase, Printf, LaTeXStrings

@@ -1,8 +1,8 @@
 # Species list for the TimeTree upload
 #
 # The OTL-matched AmP species as "Genus species", plus a map back to AmP IDs
-# (TimeTree may return synonyms). Also written in two halves, because the
-# uploader has a size cap.
+# (TimeTree may return synonyms). Witten in two halves (the
+# uploader has a size cap)
 # Output: data/trees/TimeTree_species_list{,_part1,_part2}.txt, TimeTree_species_map.csv
 
 include(joinpath(@__DIR__, "..", "..", "src", "phylogenetic_cv.jl"))

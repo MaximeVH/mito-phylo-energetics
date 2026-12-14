@@ -2,7 +2,6 @@
 #
 # Picks one configuration per model from the gbm_tuning_*.csv files (best
 # mean within-target rank) and refits it on seeds 301-305, both schemes.
-# Run with OPENBLAS_NUM_THREADS=2: the PVR eigenvectors depend on the BLAS
 # thread count, and 2 reproduces the published tables.
 # Output: results/gbm_tuned_configs.csv, results/regression_tuned_gbms.csv.
 # Resumes per (target, scheme, seed).

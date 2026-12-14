@@ -1,16 +1,15 @@
 # PGLS-lambda against the COI k-mer GBM on all species with COI and an OTL tip
 #
-# Tuned COI configuration from results/gbm_tuned_configs.csv. Random seed 123;
-# family-blocked seeds 123 and 224.
+# Tuned COI configuration from results/gbm_tuned_configs.csv. Random seeds 301-305;
+# family-blocked seeds 302-305 (301 is the GBM tuning partition).
 # Output: results/coi_phylogenetic_baseline.csv. Resumes per (target, scheme, seed).
-# Run with OPENBLAS_NUM_THREADS=2.
 
 include(joinpath(@__DIR__, "..", "..", "src", "phylogenetic_cv.jl"))
 
 const OUT_CSV   = joinpath(OUT_DIR, "coi_phylogenetic_baseline.csv")
 const BOLD_COI  = joinpath(DATA_DIR, "Bold_AMP_COI_Final2025.csv")
 const COINR_COI = joinpath(DATA_DIR, "COInr_AMP_COI_Final2025.csv")
-const CELLS     = [("RandomCV", 123), ("FamilyCV", 123), ("FamilyCV", 224)]
+const CELLS     = vcat([("RandomCV", s) for s in 301:305], [("FamilyCV", s) for s in 302:305])
 const ARMS      = ["PGLS-lambda", "COI k-mer GBM"]
 
 gc_ = CSV.read(joinpath(OUT_DIR, "gbm_tuned_configs.csv"), DataFrame)

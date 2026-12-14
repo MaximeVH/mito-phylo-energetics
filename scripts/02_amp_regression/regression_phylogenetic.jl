@@ -3,7 +3,7 @@
 # TaxonMean, PhyloNN1, PhyloNN5 and PGLS-lambda on the OTL tree, and
 # PGLS-lambda on the mitogenome tree. Seeds 301-305, random and family-blocked.
 # Output: results/regression_phylogenetic.csv. Resumes per (target, scheme, seed).
-# Run with OPENBLAS_NUM_THREADS=2.
+
 
 include(joinpath(@__DIR__, "..", "..", "src", "phylogenetic_cv.jl"))
 
